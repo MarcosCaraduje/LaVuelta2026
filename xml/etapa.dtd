@@ -1,0 +1,60 @@
+<!ELEMENT etapa (nombre, numero, longitud, fecha, ganador, desnivel, ciudad_salida, ciudad_meta, tipo, referencias, fotografias, videos, podcasts, lugar_salida, lugar_meta, hitos, clasificacion_etapa, clasificacion_general, clasificacion_equipos)>
+<!ELEMENT nombre (#PCDATA)>
+<!ELEMENT numero (#PCDATA)>
+<!ELEMENT longitud (#PCDATA)>
+<!ATTLIST longitud unidades CDATA #REQUIRED>
+<!ELEMENT fecha (#PCDATA)>
+<!ELEMENT ganador (nombre_ganador, tiempo, velocidad_media)>
+<!ELEMENT nombre_ganador (#PCDATA)>
+<!ELEMENT tiempo (#PCDATA)>
+<!ELEMENT velocidad_media (#PCDATA)>
+<!ATTLIST velocidad_media unidades CDATA #REQUIRED>
+<!ELEMENT desnivel (#PCDATA)>
+<!ATTLIST desnivel unidades CDATA #REQUIRED>
+<!ELEMENT ciudad_salida (#PCDATA)>
+<!ELEMENT ciudad_meta (#PCDATA)>
+<!ELEMENT tipo (#PCDATA)>
+
+<!ELEMENT referencias (referencia+)>
+<!ELEMENT referencia (#PCDATA)>
+
+<!ELEMENT fotografias (fotografia+)>
+<!ELEMENT fotografia (#PCDATA)>
+
+<!ELEMENT videos (video+)>
+<!ELEMENT video (#PCDATA)>
+
+<!ELEMENT podcasts (podcast+)>
+<!ELEMENT podcast (#PCDATA)>
+
+<!ELEMENT lugar_salida (coordenadas)>
+<!ELEMENT lugar_meta (coordenadas)>
+<!ELEMENT coordenadas (longitud_coord, latitud_coord, altitud)>
+<!ELEMENT longitud_coord (#PCDATA)>
+<!ATTLIST longitud_coord unidades CDATA #REQUIRED>
+<!ELEMENT latitud_coord (#PCDATA)>
+<!ATTLIST latitud_coord unidades CDATA #REQUIRED>
+<!ELEMENT altitud (#PCDATA)>
+<!ATTLIST altitud unidades CDATA #REQUIRED>
+
+<!ELEMENT hitos (hito*)>
+<!ELEMENT hito (nombre_hito, distancia, coordenadas)>
+<!ATTLIST hito 
+    tipo CDATA #REQUIRED
+    categoria CDATA #IMPLIED>
+<!ELEMENT nombre_hito (#PCDATA)>
+<!ELEMENT distancia (#PCDATA)>
+<!ATTLIST distancia unidades CDATA #REQUIRED>
+
+<!ELEMENT clasificacion_etapa (clasificado, clasificado, clasificado)>
+<!ELEMENT clasificacion_general (clasificado, clasificado, clasificado)>
+<!ELEMENT clasificado (nombre_corredor, diferencia)>
+<!ATTLIST clasificado posicion CDATA #REQUIRED>
+<!ELEMENT nombre_corredor (#PCDATA)>
+<!ELEMENT diferencia (#PCDATA)>
+
+<!ELEMENT clasificacion_equipos (equipo, equipo, equipo)>
+<!ELEMENT equipo (nombre_equipo, diferencia)>
+<!ATTLIST equipo posicion CDATA #REQUIRED>
+<!ELEMENT nombre_equipo (#PCDATA)>
+

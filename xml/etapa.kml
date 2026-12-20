@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+<name>Planimetria Etapa</name>
+<Style id="style_red">
+  <IconStyle>
+    <Icon><href>http://maps.google.com/mapfiles/kml/paddle/red-circle.png</href></Icon>
+  </IconStyle>
+</Style>
+<Style id="style_green">
+  <IconStyle>
+    <Icon><href>http://maps.google.com/mapfiles/kml/paddle/grn-circle.png</href></Icon>
+  </IconStyle>
+</Style>
+<Style id="style_blue">
+  <IconStyle>
+    <Icon><href>http://maps.google.com/mapfiles/kml/paddle/blu-circle.png</href></Icon>
+  </IconStyle>
+</Style>
+<Style id="style_yellow">
+  <IconStyle>
+    <Icon><href>http://maps.google.com/mapfiles/kml/paddle/ylw-circle.png</href></Icon>
+  </IconStyle>
+</Style>
+<Style id="lineStyle">
+  <LineStyle>
+    <color>ff0000ff</color>
+    <width>4</width>
+  </LineStyle>
+</Style>
+<Placemark>
+  <name>Salida</name>
+  <description>Punto de salida</description>
+  <styleUrl>#style_red</styleUrl>
+  <Point>
+    <coordinates>-6.8199,37.9145,612</coordinates>
+  </Point>
+</Placemark>
+<Placemark>
+  <name>Almonaster la Real</name>
+  <description>punto_anonimo</description>
+  <styleUrl>#style_yellow</styleUrl>
+  <Point>
+    <coordinates>-6.7875,37.8722,613</coordinates>
+  </Point>
+</Placemark>
+<Placemark>
+  <name>Fuenteheridos</name>
+  <description>punto_anonimo</description>
+  <styleUrl>#style_yellow</styleUrl>
+  <Point>
+    <coordinates>-6.6611,37.9036,733</coordinates>
+  </Point>
+</Placemark>
+<Placemark>
+  <name>Aracena</name>
+  <description>punto_anonimo</description>
+  <styleUrl>#style_yellow</styleUrl>
+  <Point>
+    <coordinates>-6.5614,37.8911,714</coordinates>
+  </Point>
+</Placemark>
+<Placemark>
+  <name>Campofrío</name>
+  <description>punto_anonimo</description>
+  <styleUrl>#style_yellow</styleUrl>
+  <Point>
+    <coordinates>-6.5789,37.7658,523</coordinates>
+  </Point>
+</Placemark>
+<Placemark>
+  <name>Minas de Riotinto</name>
+  <description>punto_anonimo</description>
+  <styleUrl>#style_yellow</styleUrl>
+  <Point>
+    <coordinates>-6.5944,37.6947,422</coordinates>
+  </Point>
+</Placemark>
+<Placemark>
+  <name>La Palma del Condado</name>
+  <description>punto_anonimo</description>
+  <styleUrl>#style_yellow</styleUrl>
+  <Point>
+    <coordinates>-6.5519,37.3867,81</coordinates>
+  </Point>
+</Placemark>
+<Placemark>
+  <name>Villarrasa</name>
+  <description>sprint_intermedio</description>
+  <styleUrl>#style_blue</styleUrl>
+  <Point>
+    <coordinates>-6.6056,37.3886,73</coordinates>
+  </Point>
+</Placemark>
+<Placemark>
+  <name>Lucena del Puerto</name>
+  <description>punto_anonimo</description>
+  <styleUrl>#style_yellow</styleUrl>
+  <Point>
+    <coordinates>-6.7294,37.3044,89</coordinates>
+  </Point>
+</Placemark>
+<Placemark>
+  <name>Moguer</name>
+  <description>punto_anonimo</description>
+  <styleUrl>#style_yellow</styleUrl>
+  <Point>
+    <coordinates>-6.8386,37.2747,56</coordinates>
+  </Point>
+</Placemark>
+<Placemark>
+  <name>Palos de la Frontera</name>
+  <description>punto_anonimo</description>
+  <styleUrl>#style_yellow</styleUrl>
+  <Point>
+    <coordinates>-6.8936,37.2286,10</coordinates>
+  </Point>
+</Placemark>
+<Placemark>
+  <name>Meta</name>
+  <description>Punto de meta</description>
+  <styleUrl>#style_red</styleUrl>
+  <Point>
+    <coordinates>-6.9233,37.2015,8</coordinates>
+  </Point>
+</Placemark>
+<Placemark>
+  <name>Ruta de la Etapa</name>
+  <styleUrl>#lineStyle</styleUrl>
+  <LineString>
+    <extrude>1</extrude>
+    <tessellate>1</tessellate>
+    <altitudeMode>clampToGround</altitudeMode>
+    <coordinates>
+      -6.8199,37.9145,612
+      -6.7875,37.8722,613
+      -6.6611,37.9036,733
+      -6.5614,37.8911,714
+      -6.5789,37.7658,523
+      -6.5944,37.6947,422
+      -6.5519,37.3867,81
+      -6.6056,37.3886,73
+      -6.7294,37.3044,89
+      -6.8386,37.2747,56
+      -6.8936,37.2286,10
+      -6.9233,37.2015,8
+    </coordinates>
+  </LineString>
+</Placemark>
+</Document>
+</kml>

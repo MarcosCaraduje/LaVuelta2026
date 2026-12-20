@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 800 400" width="640" height="320" xmlns="http://www.w3.org/2000/svg">
+  <polyline points="50,350 50.0,99.5225102319236 57.730535615681944,99.11323328785812 134.64936499171728,50.0 171.36940916620654,57.776261937244215 253.69961347321924,135.9481582537517 293.89839867476536,177.2851296043656 479.0447266703479,316.8485675306958 492.5731639977913,320.12278308321964 575.6764218663723,313.5743519781719 618.967421314191,327.0804911323329 650.662617338487,345.9072305593452 750.0,346.72578444747614 750.0,350" fill="rgba(255, 0, 0, 0.5)" stroke="red" stroke-width="2"/>
+  <line x1="50" y1="350" x2="750" y2="350" stroke="black" stroke-width="2"/>
+  <line x1="50" y1="350" x2="50" y2="50" stroke="black" stroke-width="2"/>
+  <line x1="50.0" y1="350" x2="50.0" y2="99.5225102319236" stroke="gray" stroke-dasharray="4"/>
+  <text x="50.0" y="370" font-size="12" text-anchor="middle">0.0 km</text>
+  <text x="50.0" y="89.5225102319236" font-size="12" text-anchor="middle" transform="rotate(-45 50.0,89.5225102319236)">Salida (612.0m)</text>
+  <line x1="57.730535615681944" y1="350" x2="57.730535615681944" y2="99.11323328785812" stroke="gray" stroke-dasharray="4"/>
+  <text x="57.730535615681944" y="370" font-size="12" text-anchor="middle">2.0 km</text>
+  <text x="57.730535615681944" y="89.11323328785812" font-size="12" text-anchor="middle" transform="rotate(-45 57.730535615681944,89.11323328785812)">Almonaster la Real (613.0m)</text>
+  <line x1="134.64936499171728" y1="350" x2="134.64936499171728" y2="50.0" stroke="gray" stroke-dasharray="4"/>
+  <text x="134.64936499171728" y="370" font-size="12" text-anchor="middle">21.9 km</text>
+  <text x="134.64936499171728" y="40.0" font-size="12" text-anchor="middle" transform="rotate(-45 134.64936499171728,40.0)">Fuenteheridos (733.0m)</text>
+  <line x1="171.36940916620654" y1="350" x2="171.36940916620654" y2="57.776261937244215" stroke="gray" stroke-dasharray="4"/>
+  <text x="171.36940916620654" y="370" font-size="12" text-anchor="middle">31.4 km</text>
+  <text x="171.36940916620654" y="47.776261937244215" font-size="12" text-anchor="middle" transform="rotate(-45 171.36940916620654,47.776261937244215)">Aracena (714.0m)</text>
+  <line x1="253.69961347321924" y1="350" x2="253.69961347321924" y2="135.9481582537517" stroke="gray" stroke-dasharray="4"/>
+  <text x="253.69961347321924" y="370" font-size="12" text-anchor="middle">52.7 km</text>
+  <text x="253.69961347321924" y="125.9481582537517" font-size="12" text-anchor="middle" transform="rotate(-45 253.69961347321924,125.9481582537517)">Campofrío (523.0m)</text>
+  <line x1="293.89839867476536" y1="350" x2="293.89839867476536" y2="177.2851296043656" stroke="gray" stroke-dasharray="4"/>
+  <text x="293.89839867476536" y="370" font-size="12" text-anchor="middle">63.1 km</text>
+  <text x="293.89839867476536" y="167.2851296043656" font-size="12" text-anchor="middle" transform="rotate(-45 293.89839867476536,167.2851296043656)">Minas de Riotinto (422.0m)</text>
+  <line x1="479.0447266703479" y1="350" x2="479.0447266703479" y2="316.8485675306958" stroke="gray" stroke-dasharray="4"/>
+  <text x="479.0447266703479" y="370" font-size="12" text-anchor="middle">111.0 km</text>
+  <text x="479.0447266703479" y="306.8485675306958" font-size="12" text-anchor="middle" transform="rotate(-45 479.0447266703479,306.8485675306958)">La Palma del Condado (81.0m)</text>
+  <line x1="492.5731639977913" y1="350" x2="492.5731639977913" y2="320.12278308321964" stroke="gray" stroke-dasharray="4"/>
+  <text x="492.5731639977913" y="370" font-size="12" text-anchor="middle">114.5 km</text>
+  <text x="492.5731639977913" y="310.12278308321964" font-size="12" text-anchor="middle" transform="rotate(-45 492.5731639977913,310.12278308321964)">Villarrasa (73.0m)</text>
+  <line x1="575.6764218663723" y1="350" x2="575.6764218663723" y2="313.5743519781719" stroke="gray" stroke-dasharray="4"/>
+  <text x="575.6764218663723" y="370" font-size="12" text-anchor="middle">136.0 km</text>
+  <text x="575.6764218663723" y="303.5743519781719" font-size="12" text-anchor="middle" transform="rotate(-45 575.6764218663723,303.5743519781719)">Lucena del Puerto (89.0m)</text>
+  <line x1="618.967421314191" y1="350" x2="618.967421314191" y2="327.0804911323329" stroke="gray" stroke-dasharray="4"/>
+  <text x="618.967421314191" y="370" font-size="12" text-anchor="middle">147.2 km</text>
+  <text x="618.967421314191" y="317.0804911323329" font-size="12" text-anchor="middle" transform="rotate(-45 618.967421314191,317.0804911323329)">Moguer (56.0m)</text>
+  <line x1="650.662617338487" y1="350" x2="650.662617338487" y2="345.9072305593452" stroke="gray" stroke-dasharray="4"/>
+  <text x="650.662617338487" y="370" font-size="12" text-anchor="middle">155.4 km</text>
+  <text x="650.662617338487" y="335.9072305593452" font-size="12" text-anchor="middle" transform="rotate(-45 650.662617338487,335.9072305593452)">Palos de la Frontera (10.0m)</text>
+  <line x1="750.0" y1="350" x2="750.0" y2="346.72578444747614" stroke="gray" stroke-dasharray="4"/>
+  <text x="750.0" y="370" font-size="12" text-anchor="middle">181.1 km</text>
+  <text x="750.0" y="336.72578444747614" font-size="12" text-anchor="middle" transform="rotate(-45 750.0,336.72578444747614)">Meta (8.0m)</text>
+</svg>

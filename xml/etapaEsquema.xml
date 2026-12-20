@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<etapa xmlns="http://www.uniovi.es"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.uniovi.es etapa.xsd">
+    <nombre>Cortegana a La Rábida-Palos de la Frontera</nombre>
+    <numero>16</numero>
+    <longitud unidades="kilómetros">181.1</longitud>
+    <fecha>2026-09-08</fecha>
+    <ganador>
+        <nombre_ganador>Oliver Peace</nombre_ganador>
+        <tiempo>04:12:42</tiempo>
+        <velocidad_media unidades="km/h">43.0</velocidad_media>
+    </ganador>
+    <desnivel unidades="metros">2256</desnivel>
+    <ciudad_salida>Cortegana</ciudad_salida>
+    <ciudad_meta>La Rábida-Palos de la Frontera</ciudad_meta>
+    <tipo>Media montaña</tipo>
+    <referencias>
+        <referencia>https://www.lavuelta.es</referencia>
+        <referencia>https://www.cortegana.es</referencia>
+        <referencia>https://www.palosfrontera.com</referencia>
+        <referencia>https://www.diphuelva.es</referencia>
+    </referencias>
+    <fotografias>
+        <fotografia>multimedia/salida_etapa16.jpg</fotografia>
+        <fotografia>multimedia/meta_etapa16.jpg</fotografia>
+    </fotografias>
+    <videos>
+        <video>multimedia/resumen_etapa16.mp4</video>
+    </videos>
+    <podcasts>
+        <podcast>multimedia/analisis_etapa16.mp3</podcast>
+    </podcasts>
+    <lugar_salida>
+        <coordenadas>
+            <longitud_coord unidades="grados">-6.8199</longitud_coord>
+            <latitud_coord unidades="grados">37.9145</latitud_coord>
+            <altitud unidades="metros">612</altitud>
+        </coordenadas>
+    </lugar_salida>
+    <lugar_meta>
+        <coordenadas>
+            <longitud_coord unidades="grados">-6.9233</longitud_coord>
+            <latitud_coord unidades="grados">37.2015</latitud_coord>
+            <altitud unidades="metros">8</altitud>
+        </coordenadas>
+    </lugar_meta>
+    <hitos>
+        <hito tipo="punto_anonimo">
+            <nombre_hito>Almonaster la Real</nombre_hito>
+            <distancia unidades="kilómetros">2.0</distancia>
+            <coordenadas>
+                <longitud_coord unidades="grados">-6.7875</longitud_coord>
+                <latitud_coord unidades="grados">37.8722</latitud_coord>
+                <altitud unidades="metros">613</altitud>
+            </coordenadas>
+        </hito>
+        <hito tipo="punto_anonimo">
+            <nombre_hito>Fuenteheridos</nombre_hito>
+            <distancia unidades="kilómetros">21.9</distancia>
+            <coordenadas>
+                <longitud_coord unidades="grados">-6.6611</longitud_coord>
+                <latitud_coord unidades="grados">37.9036</latitud_coord>
+                <altitud unidades="metros">733</altitud>
+            </coordenadas>
+        </hito>
+        <hito tipo="punto_anonimo">
+            <nombre_hito>Aracena</nombre_hito>
+            <distancia unidades="kilómetros">31.4</distancia>
+            <coordenadas>
+                <longitud_coord unidades="grados">-6.5614</longitud_coord>
+                <latitud_coord unidades="grados">37.8911</latitud_coord>
+                <altitud unidades="metros">714</altitud>
+            </coordenadas>
+        </hito>
+        <hito tipo="punto_anonimo">
+            <nombre_hito>Campofrío</nombre_hito>
+            <distancia unidades="kilómetros">52.7</distancia>
+            <coordenadas>
+                <longitud_coord unidades="grados">-6.5789</longitud_coord>
+                <latitud_coord unidades="grados">37.7658</latitud_coord>
+                <altitud unidades="metros">523</altitud>
+            </coordenadas>
+        </hito>
+        <hito tipo="punto_anonimo">
+            <nombre_hito>Minas de Riotinto</nombre_hito>
+            <distancia unidades="kilómetros">63.1</distancia>
+            <coordenadas>
+                <longitud_coord unidades="grados">-6.5944</longitud_coord>
+                <latitud_coord unidades="grados">37.6947</latitud_coord>
+                <altitud unidades="metros">422</altitud>
+            </coordenadas>
+        </hito>
+        <hito tipo="punto_anonimo">
+            <nombre_hito>La Palma del Condado</nombre_hito>
+            <distancia unidades="kilómetros">111.0</distancia>
+            <coordenadas>
+                <longitud_coord unidades="grados">-6.5519</longitud_coord>
+                <latitud_coord unidades="grados">37.3867</latitud_coord>
+                <altitud unidades="metros">81</altitud>
+            </coordenadas>
+        </hito>
+        <hito tipo="sprint_intermedio" categoria="Bonificado">
+            <nombre_hito>Villarrasa</nombre_hito>
+            <distancia unidades="kilómetros">114.5</distancia>
+            <coordenadas>
+                <longitud_coord unidades="grados">-6.6056</longitud_coord>
+                <latitud_coord unidades="grados">37.3886</latitud_coord>
+                <altitud unidades="metros">73</altitud>
+            </coordenadas>
+        </hito>
+        <hito tipo="punto_anonimo">
+            <nombre_hito>Lucena del Puerto</nombre_hito>
+            <distancia unidades="kilómetros">136.0</distancia>
+            <coordenadas>
+                <longitud_coord unidades="grados">-6.7294</longitud_coord>
+                <latitud_coord unidades="grados">37.3044</latitud_coord>
+                <altitud unidades="metros">89</altitud>
+            </coordenadas>
+        </hito>
+        <hito tipo="punto_anonimo">
+            <nombre_hito>Moguer</nombre_hito>
+            <distancia unidades="kilómetros">147.2</distancia>
+            <coordenadas>
+                <longitud_coord unidades="grados">-6.8386</longitud_coord>
+                <latitud_coord unidades="grados">37.2747</latitud_coord>
+                <altitud unidades="metros">56</altitud>
+            </coordenadas>
+        </hito>
+        <hito tipo="punto_anonimo">
+            <nombre_hito>Palos de la Frontera</nombre_hito>
+            <distancia unidades="kilómetros">155.4</distancia>
+            <coordenadas>
+                <longitud_coord unidades="grados">-6.8936</longitud_coord>
+                <latitud_coord unidades="grados">37.2286</latitud_coord>
+                <altitud unidades="metros">10</altitud>
+            </coordenadas>
+        </hito>
+    </hitos>
+    <clasificacion_etapa>
+        <clasificado posicion="1">
+            <nombre_corredor>Oliver Peace</nombre_corredor>
+            <diferencia>00:00:00</diferencia>
+        </clasificado>
+        <clasificado posicion="2">
+            <nombre_corredor>Primož Roglič</nombre_corredor>
+            <diferencia>00:00:04</diferencia>
+        </clasificado>
+        <clasificado posicion="3">
+            <nombre_corredor>Tadej Pogačar</nombre_corredor>
+            <diferencia>00:00:06</diferencia>
+        </clasificado>
+    </clasificacion_etapa>
+    <clasificacion_general>
+        <clasificado posicion="1">
+            <nombre_corredor>Tadej Pogačar</nombre_corredor>
+            <diferencia>00:00:00</diferencia>
+        </clasificado>
+        <clasificado posicion="2">
+            <nombre_corredor>Primož Roglič</nombre_corredor>
+            <diferencia>00:00:48</diferencia>
+        </clasificado>
+        <clasificado posicion="3">
+            <nombre_corredor>João Almeida</nombre_corredor>
+            <diferencia>00:01:35</diferencia>
+        </clasificado>
+    </clasificacion_general>
+    <clasificacion_equipos>
+        <equipo posicion="1">
+            <nombre_equipo>UAE Team Emirates XRG</nombre_equipo>
+            <diferencia>00:00:00</diferencia>
+        </equipo>
+        <equipo posicion="2">
+            <nombre_equipo>Team Picnic-PostNL</nombre_equipo>
+            <diferencia>00:08:15</diferencia>
+        </equipo>
+        <equipo posicion="3">
+            <nombre_equipo>Red Bull-BORA-hansgrohe</nombre_equipo>
+            <diferencia>00:12:40</diferencia>
+        </equipo>
+    </clasificacion_equipos>
+</etapa>

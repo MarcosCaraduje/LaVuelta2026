@@ -1,0 +1,188 @@
+/* ==========================================================================
+   Gama cromática del proyecto LaVuelta2026
+   Color principal #684B41
+   o Contraste de 7.04:1 con color secundario (AAA)
+   o Contraste de 7.86:1 con color blanco (AAA)
+   Color secundario #F9F0F5
+   o Contraste de 7.04:1 con color principal (AAA)
+   o Contraste de 12.16:1 con color negro (AAA)
+   Color blanco #FFFFFF
+   Color negro #000000
+   ========================================================================== */
+
+/* Especificidad: 010 */
+:root {
+    --color-principal: #684B41;
+    --color-secundario: #F9F0F5;
+    --color-negro: #000000;
+    --color-blanco: #FFFFFF;
+}
+
+/* Especificidad: 001 */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--color-blanco);
+    color: var(--color-negro);
+}
+
+/* Especificidad: 001 */
+header {
+    background-color: var(--color-principal);
+    color: var(--color-blanco);
+}
+
+/* Especificidad: 001 */
+footer {
+    background-color: var(--color-principal);
+    color: var(--color-blanco);
+}
+
+/* Especificidad: 002, 002 */
+header a, footer a {
+    color: var(--color-secundario); /*ADVERTENCIA: color de fondo heredado de header y footer --color-principal */
+    text-decoration: none;
+}
+
+/* Especificidad: 003 */
+header h1 a {
+    color: var(--color-blanco); /*ADVERTENCIA: color de fondo heredado de header y footer --color-principal */
+    text-decoration: none;
+}
+
+/* Especificidad: 013 */
+header nav a[aria-current="page"] {
+    font-weight: bold;
+    border-bottom: 2px solid var(--color-secundario);
+}
+
+/* Especificidad: 004 */
+header + div + nav > ol {
+    list-style: none;
+    font-size: 0.9em;
+    padding: 0.5em 1em;
+    margin: 0;
+    background-color: var(--color-secundario);
+    color: var(--color-negro);
+}
+
+/* Especificidad: 005 */
+header + div + nav > ol > li {
+    display: inline;
+}
+
+/* Especificidad: 007 */
+header + div + nav > ol > li + li::before {
+    content: " >> ";
+    padding: 0 0.5em;
+    color: var(--color-negro); /*ADVERTENCIA: color de fondo heredado de header + div + nav > ol --color-secundario */
+}
+
+/* Especificidad: 015 */
+header + div + nav > ol > li:last-child {
+    font-weight: bold;
+}
+
+/* Especificidad: 005 */
+header + div + nav > ol a {
+    color: var(--color-principal); /*ADVERTENCIA: color de fondo heredado de header + div + nav > ol --color-secundario */
+    text-decoration: none;
+}
+
+/* Especificidad: 014 */
+section:has(picture) > ul > li:first-child {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: var(--color-principal); /*ADVERTENCIA: color de fondo heredado de body --color-blanco */
+}
+
+/* Especificidad: 014 */
+section:has(picture) > ul > li:nth-child(3) {
+    font-size: 1.3em;
+    font-weight: normal;
+}
+
+/* Especificidad: 014 */
+section:has(picture) > ul > li:nth-child(4) {
+    font-weight: bold;
+}
+
+/* Especificidad: 001 */
+h1 {
+    color: var(--color-blanco); /*ADVERTENCIA: color de fondo heredado de header --color-principal */
+}
+
+/* Especificidad: 001, 001, 001, 001, 001 */
+h2, h3, h4, h5, h6 {
+    color: var(--color-principal); /*ADVERTENCIA: color de fondo heredado de body --color-blanco */
+}
+
+/* Especificidad: 001 */
+table {
+    border-collapse: collapse;
+}
+
+/* Especificidad: 001 */
+caption {
+    font-weight: bold;
+    color: var(--color-principal); /*ADVERTENCIA: color de fondo heredado de body --color-blanco */
+}
+
+/* Especificidad: 001, 001 */
+th, td {
+    border: 1px solid var(--color-principal);
+    padding: 0.5em 1em;
+}
+
+/* Especificidad: 002 */
+form fieldset {
+    border: 1px solid var(--color-principal);
+}
+
+/* Especificidad: 002 */
+form legend {
+    font-weight: bold;
+    color: var(--color-principal); /*ADVERTENCIA: color de fondo heredado de body --color-blanco */
+}
+
+/* Especificidad: 002 */
+form button {
+    background-color: var(--color-principal);
+    color: var(--color-blanco);
+    border: 1px solid var(--color-principal);
+    cursor: pointer;
+}
+
+/* Especificidad: 002 */
+header > button {
+    background-color: var(--color-secundario);
+    color: var(--color-principal);
+    border: 1px solid var(--color-secundario);
+    font-size: 1.5em;
+    line-height: 1;
+    padding: 0.2em 0.5em;
+    cursor: pointer;
+}
+
+/* Especificidad: 001 */
+search {
+    border-color: var(--color-principal);
+}
+
+/* Especificidad: 011 */
+input[type="search"] {
+    border: none;
+    background-color: var(--color-blanco);
+    color: var(--color-negro);
+}
+
+/* Especificidad: 003 */
+div:has(search) a {
+    color: var(--color-principal); /*ADVERTENCIA: color de fondo heredado de body --color-blanco */
+    text-decoration: none;
+}
+
+/* Especificidad: 013 */
+div:has(search) a[aria-current="page"] {
+    font-weight: bold;
+    border-bottom: 2px solid var(--color-principal);
+}

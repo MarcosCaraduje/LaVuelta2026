@@ -1,0 +1,236 @@
+/* ==========================================================================
+   Hojas de estilo para la maquetación (layout) del proyecto LaVuelta2026
+   ========================================================================== */
+
+/* Especificidad: 001 */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto auto auto 1fr auto;
+    grid-template-columns: 100%;
+    grid-template-areas:
+        "cabecera"
+        "herramientas"
+        "migas"
+        "contenido"
+        "pie";
+}
+
+/* Especificidad: 001 */
+header {
+    grid-area: cabecera;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1em;
+}
+
+/* Especificidad: 003 */
+header + div + nav {
+    grid-area: migas;
+}
+
+/* Especificidad: 001 */
+main {
+    grid-area: contenido;
+    padding: 1em;
+}
+
+/* Especificidad: 001 */
+footer {
+    grid-area: pie;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1em;
+}
+
+/* Especificidad: 002 */
+div:has(search) {
+    grid-area: herramientas;
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    justify-self: end;
+    margin: 0.5em 1em;
+}
+
+/* Especificidad: 001 */
+search {
+    padding: 0.3em 0.6em;
+    border-width: 1px;
+    border-style: solid;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+/* Especificidad: 001 */
+pre {
+    overflow-x: auto;
+}
+
+/* Especificidad: 002 */
+header > button {
+    display: none;
+}
+
+/* Especificidad: 002 */
+nav a {
+    margin-right: 1em;
+}
+
+/* Especificidad: 002 */
+section:has(picture) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5em;
+}
+
+/* Especificidad: 003 */
+section:has(picture) > h3 {
+    flex-basis: 100%;
+}
+
+/* Especificidad: 003 */
+section:has(picture) > picture {
+    order: 1;
+}
+
+/* Especificidad: 003 */
+section:has(picture) > ul {
+    order: 2;
+    list-style: none;
+    padding: 0;
+}
+
+/* Especificidad: 002 */
+section:has(video) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1em;
+}
+
+/* Especificidad: 003 */
+section:has(article > img) {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-items: center;
+    align-items: center;
+    gap: 1em;
+}
+
+/* Especificidad: 004 */
+section:has(article > img) > h3 {
+    grid-column: 1 / -1;
+}
+
+/* Especificidad: 004 */
+section:has(article > img) > article {
+    text-align: center;
+}
+
+/* Especificidad: 001 */
+form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 600px;
+}
+
+/* Especificidad: 002 */
+form > fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8em;
+}
+
+/* Especificidad: 003 */
+form > fieldset > fieldset {
+    border: none;
+    padding: 0;
+}
+
+/* Especificidad: 002 */
+form button {
+    align-self: center;
+    width: fit-content;
+    padding: 0.5em 1.5em;
+}
+
+/* Especificidad: 003 */
+article h2 + img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1em auto;
+}
+
+/* Especificidad: 002 */
+main > div {
+    width: 100%;
+    height: 450px;
+    margin-top: 1em;
+}
+
+@media (max-width: 1024px) {
+    /* Especificidad: 003 */
+    section:has(article > img) {
+        grid-template-columns: repeat(2, 1fr); /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(4, 1fr) */
+    }
+
+    /* Especificidad: 001, 002 */
+    header, div:has(search) {
+        flex-direction: column;
+    }
+
+    /* Especificidad: 002 */
+    header > button {
+        display: block; /*ADVERTENCIA: redefinición de la propiedad con valor original none */
+        margin-bottom: 0.5em;
+    }
+
+    /* Especificidad: 002 */
+    header nav {
+        display: none;
+    }
+
+    /* Especificidad: 011 */
+    nav.abierto {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8em;
+    }
+
+    /* Especificidad: 003 */
+    header + div + nav {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Especificidad: 003 */
+    section:has(article > img) {
+        grid-template-columns: 1fr; /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(4, 1fr) */
+    }
+
+    /* Especificidad: 001, 001 */
+    video, audio {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Especificidad: 003 */
+    article h2 + img {
+        width: 100%;
+    }
+
+    /* Especificidad: 002 */
+    main > div {
+        height: 300px; /*ADVERTENCIA: redefinición de la propiedad con valor original 450px */
+    }
+}
