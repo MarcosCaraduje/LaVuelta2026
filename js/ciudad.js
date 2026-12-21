@@ -1,13 +1,5 @@
-/**
- * Clase que representa una ciudad vinculada a la etapa de La Vuelta 2026.
- */
 class Ciudad {
-    /**
-     * Constructor de la clase Ciudad.
-     * @param {string} nombre - Nombre de la ciudad.
-     * @param {string} pais - País donde se encuentra.
-     * @param {string} gentilicio - Gentilicio de sus habitantes.
-     */
+
     constructor(nombre, pais, gentilicio) {
         this.nombre = nombre;
         this.pais = pais;
@@ -16,9 +8,6 @@ class Ciudad {
         this.coordenadas = null;
     }
 
-    /**
-     * Rellena el resto de atributos existentes: población y coordenadas del punto central.
-     */
     rellenarAtributos() {
         this.poblacion = 4618;
         this.coordenadas = {
@@ -27,27 +16,14 @@ class Ciudad {
         };
     }
 
-    /**
-     * Devuelve, en forma de texto, el nombre de la ciudad.
-     * @returns {string} Nombre de la ciudad.
-     */
     getCiudad() {
         return this.nombre;
     }
 
-    /**
-     * Devuelve, en forma de texto, el nombre del país.
-     * @returns {string} Nombre del país.
-     */
     getPais() {
         return this.pais;
     }
 
-    /**
-     * Devuelve la información secundaria de la ciudad (gentilicio y población)
-     * con la estructura de una lista no ordenada de HTML5 dentro de una cadena.
-     * @returns {string} Cadena con la estructura <ul> de HTML5.
-     */
     getInformacionSecundaria() {
         return `<ul>
             <li>Gentilicio: ${this.gentilicio}</li>
@@ -55,10 +31,6 @@ class Ciudad {
         </ul>`;
     }
 
-    /**
-     * Escribe en el documento, en la primera sección, la información de las
-     * coordenadas del punto elegido, añadiéndolo como un nuevo párrafo.
-     */
     escribeCoordenadas() {
         const primeraSeccion = document.querySelector("main section") || document.querySelector("section");
         if (primeraSeccion) {
@@ -68,10 +40,6 @@ class Ciudad {
         }
     }
 
-    /**
-     * Realiza una llamada AJAX a través de jQuery al servicio web OpenWeatherMap
-     * para obtener una respuesta en formato XML con el tiempo actual de la zona de salida.
-     */
     getMeteorologia() {
         const apiKey = "a2fbae35927c84798dce4230fe46dc92";
         const lat = this.coordenadas ? this.coordenadas.latitud : 37.9093;
@@ -86,7 +54,7 @@ class Ciudad {
                 this.procesarXML(xml);
             },
             error: () => {
-                // Objeto XML de respaldo con datos de Cortegana en caso de fallo de red
+
                 const xmlRespaldo = `<?xml version="1.0" encoding="UTF-8"?>
                 <current>
                     <city id="2519236" name="Cortegana">
@@ -110,11 +78,6 @@ class Ciudad {
         });
     }
 
-    /**
-     * Procesa la información del objeto XML y añade un elemento section al documento
-     * con el encabezado h3, el icono ambiental y la lista de parámetros.
-     * @param {XMLDocument} xml - Documento XML devuelto por el servicio web.
-     */
     procesarXML(xml) {
         const $xml = $(xml);
 
@@ -171,7 +134,6 @@ class Ciudad {
     }
 }
 
-// Instanciación e inserción en el documento HTML
 const ciudad = new Ciudad("Cortegana", "España", "Corteganés/a");
 ciudad.rellenarAtributos();
 

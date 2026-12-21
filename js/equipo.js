@@ -1,17 +1,5 @@
-/**
- * Clase que representa un ciclista de la alineación de un equipo.
- */
 class Ciclista {
-    /**
-     * Constructor de la clase Ciclista.
-     * Permite recibir un objeto con todos los datos o parámetros individuales.
-     * @param {Object|number} datos - Objeto con datos o número de dorsal.
-     * @param {string} [nacionalidad] - Nacionalidad del ciclista.
-     * @param {string} [nacionalidad_codigo] - Código de la nacionalidad.
-     * @param {string} [nombre] - Nombre de pila del ciclista.
-     * @param {string} [apellidos] - Apellidos del ciclista.
-     * @param {string} [fecha_nacimiento] - Fecha de nacimiento.
-     */
+
     constructor(datos, nacionalidad, nacionalidad_codigo, nombre, apellidos, fecha_nacimiento) {
         if (typeof datos === "object" && datos !== null) {
             this.dorsal = datos.dorsal;
@@ -30,41 +18,21 @@ class Ciclista {
         }
     }
 
-    /**
-     * Devuelve el nombre completo del ciclista (formato: Nombre – Apellidos).
-     * @returns {string} Nombre completo del ciclista.
-     */
     getNombreCompleto() {
         return `${this.nombre} – ${this.apellidos}`;
     }
 
-    /**
-     * Devuelve el dorsal del ciclista.
-     * @returns {number} Dorsal del ciclista.
-     */
     getDorsal() {
         return this.dorsal;
     }
 
-    /**
-     * Devuelve la fecha de nacimiento y la nacionalidad del ciclista (formato: fecha, nacionalidad).
-     * @returns {string} Fecha de nacimiento y nacionalidad.
-     */
     getInformacionAdicional() {
         return `${this.fecha_nacimiento}, ${this.nacionalidad}`;
     }
 }
 
-/**
- * Clase que representa un equipo ciclista de La Vuelta 2026.
- */
 class Equipo {
-    /**
-     * Constructor de la clase Equipo.
-     * @param {string} nombre - Nombre oficial del equipo ciclista.
-     * @param {string} codigoUCI - Código UCI de tres letras del equipo.
-     * @param {string} pais - País al que representa el equipo.
-     */
+
     constructor(nombre, codigoUCI, pais) {
         this.nombre = nombre;
         this.codigoUCI = codigoUCI;
@@ -75,36 +43,20 @@ class Equipo {
         this.alineacion = [];
     }
 
-    /**
-     * Rellena el resto de atributos existentes: director, categoría y dirección web oficial.
-     */
     rellenarAtributos() {
         this.director = "Phil West";
         this.categoria = "UCI WorldTeam";
         this.paginaWeb = "https://www.lavuelta.es/es/equipo/TPP/team-picnic-postnl";
     }
 
-    /**
-     * Devuelve, en forma de texto, el nombre del equipo y su código UCI.
-     * @returns {string} Nombre y código UCI.
-     */
     datosBasicos() {
         return `${this.nombre} (${this.codigoUCI})`;
     }
 
-    /**
-     * Devuelve, en forma de texto, el nombre del país al que representa el equipo.
-     * @returns {string} País del equipo.
-     */
     getPais() {
         return this.pais;
     }
 
-    /**
-     * Devuelve la información secundaria del equipo (nombre del director y categoría)
-     * con la estructura de una lista no ordenada de HTML5 dentro de una cadena.
-     * @returns {string} Cadena con la estructura <ul> de HTML5.
-     */
     getInformacionSecundaria() {
         return `<ul>
             <li>Director: ${this.director}</li>
@@ -112,10 +64,6 @@ class Equipo {
         </ul>`;
     }
 
-    /**
-     * Escribe en el documento, en la primera sección, la dirección de la ficha
-     * del equipo en la página web oficial de La Vuelta mediante un enlace.
-     */
     getPaginaWeb() {
         const primeraSeccion = document.querySelector("main section") || document.querySelector("section");
         if (primeraSeccion) {
@@ -130,10 +78,6 @@ class Equipo {
         }
     }
 
-    /**
-     * Lee la información de los equipos desde el fichero JSON mediante fetch() y
-     * filtra por el código UCI para alinear los ciclistas del equipo.
-     */
     async leerEquipo() {
         try {
             let respuesta = await fetch("js/lavuelta.json");
@@ -153,11 +97,6 @@ class Equipo {
         }
     }
 
-    /**
-     * Trata la información leída y almacena en una colección de objetos Ciclista
-     * dentro del atributo alineacion.
-     * @param {Array|Object} corredores - Lista de corredores leída del JSON.
-     */
     alinearCiclistas(corredores) {
         this.alineacion = [];
         const lista = Array.isArray(corredores) ? corredores : (corredores.corredores || []);
@@ -167,10 +106,6 @@ class Equipo {
         });
     }
 
-    /**
-     * Añade la estructura HTML de cada ciclista de la alineación, ordenados
-     * ascendentemente según su dorsal, en la sección de alineación de corredores.
-     */
     mostrarAlineacion() {
         const seccionAlineacion = Array.from(document.querySelectorAll("main section")).find(
             (sec) => sec.querySelector("h3") && sec.querySelector("h3").textContent.includes("Alineación")
@@ -178,7 +113,6 @@ class Equipo {
 
         if (!seccionAlineacion) return;
 
-        // Ordenar ascendentemente según su dorsal
         this.alineacion.sort((a, b) => a.getDorsal() - b.getDorsal());
 
         this.alineacion.forEach((ciclista) => {
@@ -208,7 +142,6 @@ class Equipo {
     }
 }
 
-// Instanciación e inserción en el documento HTML
 const equipo = new Equipo("Team Picnic-PostNL", "TPP", "Países Bajos");
 equipo.rellenarAtributos();
 

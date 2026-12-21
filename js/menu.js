@@ -1,11 +1,5 @@
-/**
- * Clase que gestiona la apertura y cierre del menú de navegación para dispositivos móviles.
- */
 class Menu {
-    /**
-     * Constructor de la clase Menu.
-     * Obtiene las referencias al botón y al menú de navegación, y asigna el manejador del evento click.
-     */
+
     constructor() {
         this.boton = document.querySelector("header > button");
         this.menu = document.querySelector("header nav") || document.querySelector("nav");
@@ -14,10 +8,6 @@ class Menu {
         }
     }
 
-    /**
-     * Conmuta la clase 'abierto' en el primer elemento nav del documento,
-     * cambia el texto del botón entre '☰' y 'x' y actualiza el atributo aria-expanded.
-     */
     desplegar() {
         const nav = document.querySelector("header nav") || document.querySelector("nav");
         if (!nav) return;
@@ -30,6 +20,4 @@ class Menu {
     }
 }
 
-// Instanciación del menú de navegación
 const menu = new Menu();
-

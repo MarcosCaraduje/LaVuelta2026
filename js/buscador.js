@@ -1,11 +1,5 @@
-/**
- * Clase que implementa el buscador web del proyecto en la página actual.
- */
 class Buscador {
-    /**
-     * Constructor de la clase Buscador.
-     * Configura los manejadores de eventos para la lupa y la pulsación de la tecla Enter.
-     */
+
     constructor() {
         const imgLupa = document.querySelector("search label[for='busqueda'] img") || document.querySelector("search img");
         if (imgLupa) {
@@ -23,10 +17,6 @@ class Buscador {
         }
     }
 
-    /**
-     * Limpia los resultados de una búsqueda previa sustituyendo los elementos <mark>
-     * por nodos de texto y normalizando el body del documento.
-     */
     limpiar_busqueda() {
         const marcas = document.querySelectorAll("mark");
         marcas.forEach((mark) => {
@@ -36,10 +26,6 @@ class Buscador {
         document.body.normalize();
     }
 
-    /**
-     * Realiza la búsqueda del término introducido en el input sobre los nodos de texto del documento
-     * y resalta las coincidencias utilizando el elemento <mark>.
-     */
     buscar() {
         this.limpiar_busqueda();
 
@@ -59,7 +45,6 @@ class Buscador {
             const padre = nodo.parentElement;
             const tagPadre = padre ? padre.tagName.toUpperCase() : "";
 
-            // Evitar buscar dentro de scripts, estilos o el propio buscador
             if (tagPadre !== "SCRIPT" && tagPadre !== "STYLE" && tagPadre !== "SEARCH" && !padre.closest("search")) {
                 regexp.lastIndex = 0;
                 if (regexp.test(nodo.textContent)) {
@@ -81,6 +66,4 @@ class Buscador {
     }
 }
 
-// Instanciación del buscador web
 const buscador = new Buscador();
-

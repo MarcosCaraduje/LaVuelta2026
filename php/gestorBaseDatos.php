@@ -1,13 +1,13 @@
 <?php
 /*
  * Clase GestorBaseDatos - Capa de Modelo y Persistencia (LaVuelta2026)
- * 
+ *
  * Gestiona la conexión con el servidor MySQL, la creación y mantenimiento de la
  * base de datos en Tercera Forma Normal (3FN), la importación de datos desde
  * ficheros heterogéneos (SQL, CSV, JSON y XML), la extracción web mediante scraping
  * y las consultas SQL necesarias para generar las clasificaciones oficiales de LaVuelta 2026.
  *
- * v1 - Jaime Solís Martínez 
+ * v1 - Jaime Solís Martínez
  * v2 - B. Cristina Pelayo García-Bustelo
  */
 
@@ -16,7 +16,7 @@ require_once 'scraper.php';
 
 class GestorBaseDatos
 {
-    /* URL base que contiene las clasificaciones para usar en el scraper */
+
     private string $urlBaseEtapa = "https://www.lavuelta.es/es/clasificaciones/etapa-";
 
     private string $server;
@@ -32,7 +32,6 @@ class GestorBaseDatos
         $this->database = "lavuelta2026";
     }
 
-    /* Establece una conexión con el servidor de bases de datos MySQL */
     private function conectarServidor(): mysqli
     {
         try {
@@ -42,19 +41,17 @@ class GestorBaseDatos
         }
     }
 
-    /* Establece una conexión con la base de datos */
     private function conectarBaseDatos(): mysqli
     {
         try {
             $conexion = new mysqli($this->server, $this->username, $this->password, $this->database);
-            $conexion->set_charset("utf8mb4"); /* Codificación de caracteres para nombres con tildes */
+            $conexion->set_charset("utf8mb4");
             return $conexion;
         } catch (mysqli_sql_exception $e) {
             throw new Exception("No se pudo conectar con la base de datos '{$this->database}': " . $e->getMessage());
         }
     }
 
-    /* Lee y valida el contenido de un archivo .sql ubicado en la carpeta scripts-SQL */
     private function leerScriptSQL(string $nombreScript): string
     {
         $ruta = __DIR__ . "/scripts-SQL/" . $nombreScript;
@@ -71,7 +68,6 @@ class GestorBaseDatos
         return $contenido;
     }
 
-    /* Crea la base de datos y todas sus tablas ejecutando el script SQL inicial */
     public function crearBaseDatos(): string
     {
         $conexion = null;
@@ -99,7 +95,6 @@ class GestorBaseDatos
         }
     }
 
-    /* Elimina por completo la base de datos (estructura y datos) ejecutando el script SQL de borrado */
     public function borrarBaseDatos(): string
     {
         $conexion = null;
@@ -127,7 +122,6 @@ class GestorBaseDatos
         }
     }
 
-    /* Vacía el contenido de todas las tablas ejecutando el script SQL de reinicialización */
     public function inicializarBaseDatos(): string
     {
         $conexion = null;
@@ -159,7 +153,6 @@ class GestorBaseDatos
         }
     }
 
-    /* Carga la información de las 21 etapas de la carrera desde el archivo en formato CSV (etapas.csv) */
     public function cargarCSV(): string
     {
         $conexion = null;
@@ -183,7 +176,6 @@ class GestorBaseDatos
                 throw new Exception("No se pudo abrir el archivo '$rutaCsv'.");
             }
 
-            // Descartar línea de cabecera (num;fecha;salida;llegada;distancia;tipo)
             fgetcsv($archivo, 0, ";", '"', "\\");
 
             $contador = 0;
@@ -220,7 +212,6 @@ class GestorBaseDatos
         }
     }
 
-    /* Carga los equipos y sus corredores desde el archivo en formato JSON (lavuelta.json) */
     public function cargarJSON(): string
     {
         $conexion = null;
@@ -298,7 +289,6 @@ class GestorBaseDatos
         }
     }
 
-    /* Carga los abandonos de la carrera desde el archivo en formato XML (abandonos.xml) */
     public function cargarXML(): string
     {
         $conexion = null;
@@ -349,8 +339,6 @@ class GestorBaseDatos
         }
     }
 
-    /* Llama al scraper para obtener los corredores clasificados en una etapa concreta */
-    /* Para la etapa 21 los datos se leen de etapa21.csv */
     private function descargarDatosEtapa(int $numEtapa): array
     {
         if ($numEtapa === 21) {
@@ -366,7 +354,6 @@ class GestorBaseDatos
                     throw new Exception("No se pudo abrir el archivo '$rutaCsv'.");
                 }
 
-                // Descartar línea de cabecera
                 fgetcsv($archivo, 0, ";", '"', "\\");
 
                 $corredores = [];
@@ -400,7 +387,6 @@ class GestorBaseDatos
         return $scraper->procesar();
     }
 
-    /* Vacía las clasificaciones previas y carga desde la etapa 1 hasta la etapa indicada */
     public function obtenerClasificacionEtapas(int $etapa): string
     {
         set_time_limit(300);
@@ -428,7 +414,6 @@ class GestorBaseDatos
                     $dorsal = (int) $corredor->dorsal;
                     $posicion = (int) $corredor->puesto;
 
-                    // Ignorar registros sin datos (por ejemplo, etapas sin clasificación publicada)
                     if ($dorsal <= 0 || $posicion <= 0) {
                         continue;
                     }
@@ -462,7 +447,6 @@ class GestorBaseDatos
         }
     }
 
-    /* Método que abre una única conexión, detecta cuál es la última etapa y devuelve todos los datos */
     public function obtenerDatosClasificaciones(): array
     {
         $conexion = null;
@@ -504,7 +488,6 @@ class GestorBaseDatos
         }
     }
 
-    /* Devuelve el texto ("Salida > Llegada - dd/mm/aaaa") de una etapa concreta */
     private function obtenerInfoEtapa(mysqli $conexion, int $etapa): string
     {
         $stmt = null;
@@ -534,7 +517,6 @@ class GestorBaseDatos
         }
     }
 
-    /* Clasificación individual de una etapa concreta */
     private function obtenerClasificacionEtapaIndividual(mysqli $conexion, int $etapa): array
     {
         $stmt = null;
@@ -571,7 +553,6 @@ class GestorBaseDatos
         }
     }
 
-    /* Clasificación general individual acumulada hasta $hastaEtapa */
     private function obtenerClasificacionGeneral(mysqli $conexion, int $hastaEtapa): array
     {
         $stmt = null;
@@ -609,7 +590,6 @@ class GestorBaseDatos
         }
     }
 
-    /* Clasificación general por equipos hasta $hastaEtapa (suma de los 3 mejores tiempos por etapa) */
     private function obtenerClasificacionEquipos(mysqli $conexion, int $hastaEtapa): array
     {
         $stmt = null;
@@ -682,7 +662,6 @@ class GestorBaseDatos
         }
     }
 
-    /* Convierte cadenas de tiempo ("04h 58' 01''", "B : 10''") a segundos enteros */
     private function tiempoEnSegundos(string $tiempo): int
     {
         $limpio = trim(str_replace(['B :', 'P :', '+', 'h', "''", "'"], ' ', $tiempo));
@@ -703,4 +682,4 @@ class GestorBaseDatos
         return $partes[0] ?? 0;
     }
 
-} // Fin de la clase GestorBaseDatos
+}

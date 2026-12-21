@@ -4,7 +4,6 @@
            xmlns="http://www.uniovi.es"
            elementFormDefault="qualified">
 
-  <!-- Tipos simples con restricciones de rango y enumeración -->
   <xs:simpleType name="TipoNumeroEtapa">
     <xs:restriction base="xs:integer">
       <xs:minInclusive value="1"/>

@@ -1,22 +1,11 @@
-/**
- * Clase que gestiona la obtención y representación de noticias ciclistas
- * consumiendo el servicio web TheNewsApi mediante la función fetch().
- */
 class Noticias {
-    /**
-     * Constructor de la clase Noticias.
-     * Inicializa los atributos de búsqueda, URL base y clave de la API.
-     */
+
     constructor() {
         this.busqueda = "ciclismo Vuelta España";
         this.url = "https://api.thenewsapi.com/v1/news/all";
         this.api_key = "aFhOq3i1qqygBTLRuhB3WJKpb4HOMZXUnoTpVT7d";
     }
 
-    /**
-     * Realiza una llamada al servicio web de noticias utilizando la función fetch()
-     * y obtiene los datos en formato JSON mediante promesas.
-     */
     buscar() {
         const parametros = new URLSearchParams({
             api_token: this.api_key,
@@ -38,7 +27,7 @@ class Noticias {
                 this.procesarInformacion(datos);
             })
             .catch(() => {
-                // Información de noticias de respaldo sobre La Vuelta 2026 y Team Picnic-PostNL
+
                 const datosRespaldo = {
                     data: [
                         {
@@ -62,15 +51,9 @@ class Noticias {
             });
     }
 
-    /**
-     * Procesa la información del objeto JSON y genera los elementos HTML correspondientes
-     * dentro de una nueva sección en el documento index.html.
-     * @param {Object} datos - Objeto JSON con el listado de noticias.
-     */
     procesarInformacion(datos) {
         if (!datos || !datos.data || datos.data.length === 0) return;
 
-        // Comprobar si ya existe la sección de noticias para no duplicar
         let seccionNoticias = document.getElementById("seccion-noticias");
         if (seccionNoticias) {
             seccionNoticias.remove();
@@ -107,7 +90,6 @@ class Noticias {
             seccionNoticias.appendChild(articulo);
         });
 
-        // Insertar después del carrusel de fotos si existe, o al final de main
         const articuloCarrusel = document.querySelector("main article");
         if (articuloCarrusel) {
             articuloCarrusel.insertAdjacentElement("afterend", seccionNoticias);
@@ -120,6 +102,5 @@ class Noticias {
     }
 }
 
-// Instanciación y búsqueda de noticias
 const noticias = new Noticias();
 noticias.buscar();
