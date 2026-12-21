@@ -73,7 +73,7 @@ class Ciudad {
      * para obtener una respuesta en formato XML con el tiempo actual de la zona de salida.
      */
     getMeteorologia() {
-        const apiKey = "47b790fd0fc22f479ec3636dec46bf71";
+        const apiKey = "a2fbae35927c84798dce4230fe46dc92";
         const lat = this.coordenadas ? this.coordenadas.latitud : 37.9093;
         const lon = this.coordenadas ? this.coordenadas.longitud : -6.8196;
         const urlMeteo = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&mode=xml&units=metric&lang=es&appid=${apiKey}`;

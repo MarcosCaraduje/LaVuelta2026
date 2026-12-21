@@ -147,12 +147,21 @@ form > fieldset {
     display: flex;
     flex-direction: column;
     gap: 0.8em;
+    min-width: 0;
+    box-sizing: border-box;
 }
 
 /* Especificidad: 003 */
 form > fieldset > fieldset {
     border: none;
     padding: 0;
+    min-width: 0;
+}
+
+/* Especificidad: 001 */
+textarea {
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
 /* Especificidad: 002 */
@@ -220,6 +229,12 @@ main > div {
 
     /* Especificidad: 001, 001 */
     video, audio {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Especificidad: 002 */
+    section img {
         max-width: 100%;
         height: auto;
     }

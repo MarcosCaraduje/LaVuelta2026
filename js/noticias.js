@@ -10,7 +10,7 @@ class Noticias {
     constructor() {
         this.busqueda = "ciclismo Vuelta España";
         this.url = "https://api.thenewsapi.com/v1/news/all";
-        this.api_key = "api_key_estudiante";
+        this.api_key = "aFhOq3i1qqygBTLRuhB3WJKpb4HOMZXUnoTpVT7d";
     }
 
     /**
